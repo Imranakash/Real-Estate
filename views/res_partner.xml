@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Inherit property form to add expected & selling price fields -->
+    <record id="view_property_form_inherit_prices" model="ir.ui.view">
+        <field name="name">real.estate.property.form.inherit.prices</field>
+        <field name="model">real.estate.property</field>
+        <field name="inherit_id" ref="real_estate.view_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="/form/sheet" position="inside">
+                <group position="inside">
+                    <field name="expected_price"/>
+                    <field name="selling_price"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Add partner fields to res.partner form -->
+    <record id="view_partner_form_inherit_agent" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.real.estate</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="/form/sheet" position="inside">
+                <group>
+                    <field name="is_real_estate_agent"/>
+                    <field name="agent_id"/>
+                    <field name="agent_rating"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

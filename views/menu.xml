@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <menuitem id="menu_real_estate_root" name="Real Estate" sequence="10"/>
+
+    <menuitem id="menu_property" name="Properties"
+              parent="menu_real_estate_root" action="action_property" sequence="20"/>
+
+    <menuitem id="menu_property_type" name="Property Types"
+              parent="menu_real_estate_root" action="action_property_type" sequence="30"/>
+
+    <menuitem id="menu_agent" name="Agents"
+              parent="menu_real_estate_root" action="action_agent" sequence="40"/>
+
+    <!-- Wizard Menu to Mark Properties as Sold -->
+    <menuitem id="menu_property_mark_sold"
+              name="Mark Properties as Sold"
+              parent="menu_property"
+              action="action_property_mark_sold_wizard"
+              sequence="10"/>
+
+</odoo>

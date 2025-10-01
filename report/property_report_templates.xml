@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_property_template">
+        <t t-call="web.basic_layout">
+            <t t-set="doc" t-value="docs[0]"/>
+            <div class="page">
+                <h1>Property Report</h1>
+                <p><strong>Name:</strong> <t t-esc="doc.name"/></p>
+                <p><strong>Price:</strong> <t t-esc="doc.price"/></p>
+            </div>
+        </t>
+    </template>
+</odoo>

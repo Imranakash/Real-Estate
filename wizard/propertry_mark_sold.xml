@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_property_mark_sold_wizard_form" model="ir.ui.view">
+        <field name="name">property.mark.sold.wizard.form</field>
+        <field name="model">property.mark.sold.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Mark Properties as Sold">
+                <sheet>
+                    <!-- Step 1: Select Properties -->
+                    <group invisible="step != &quot;select&quot;">
+                        <field name="property_ids" widget="many2many_tags" string="Properties"/>
+                    </group>
+
+                    <!-- Step 2: Confirm -->
+                    <group invisible="step != &quot;confirm&quot;">
+                        <div class="o_form_label">
+                            Are you sure you want to mark the selected properties as Sold?
+                        </div>
+                        <field name="property_ids" readonly="1" string="Properties"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    <button name="action_next" string="Next" type="object"
+                            invisible="step != &quot;select&quot;"/>
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary"
+                            invisible="step != &quot;confirm&quot;"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action to open the wizard -->
+    <record id="action_property_mark_sold_wizard" model="ir.actions.act_window">
+        <field name="name">Mark Properties as Sold</field>
+        <field name="res_model">property.mark.sold.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Server Action to Launch Wizard -->
+    <record id="property_mark_sold_server_action" model="ir.actions.server">
+        <field name="name">Mark as Sold</field>
+        <field name="model_id" eval="ref('real_estate.model_real_estate_property')"/>
+        <field name="binding_model_id" eval="ref('real_estate.model_real_estate_property')"/>
+        <field name="state">code</field>
+        <field name="code">
+action = {
+    'type': 'ir.actions.act_window',
+    'res_model': 'property.mark.sold.wizard',
+    'view_mode': 'form',
+    'target': 'new',
+    'context': dict(context, active_ids=active_ids),
+}
+        </field>
+    </record>
+</odoo>

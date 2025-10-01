@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_property_type_user,access.property.type.user,model_real_estate_property_type,base.group_user,1,1,1,1
+access_property_user,access.property.user,model_real_estate_property,base.group_user,1,1,1,1
+access_real_estate_agent,access.real.estate.agent,model_real_estate_agent,,1,1,1,1
+access_res_partner_real_estate,access.res.partner.real.estate,base.model_res_partner,,1,1,1,1
+access_property_mark_sold_wizard_user,access.property.mark.sold.wizard.user,model_property_mark_sold_wizard,base.group_user,1,1,1,1
